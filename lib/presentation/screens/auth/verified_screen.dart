@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:parkease_app/data/models/models.dart';
+import 'package:parkease_app/presentation/widgets/primary_button.dart';
 import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/constants/app_constants.dart';
-import '../../providers/auth_provider.dart';
-import '../../widgets/common_widgets.dart';
 
-// ─── Verification Successful ───────────────────────────────────────────────
 class VerifiedScreen extends StatefulWidget {
   const VerifiedScreen({super.key});
 
@@ -97,6 +95,7 @@ class _VerifiedScreenState extends State<VerifiedScreen>
                 ),
               ),
               const SizedBox(height: 24),
+
               // Illustration placeholder
               Container(
                 height: 180,
@@ -109,6 +108,7 @@ class _VerifiedScreenState extends State<VerifiedScreen>
                 ),
               ),
               const SizedBox(height: 32),
+
               Text(
                 'ভেরিফিকেশন সফল! 🎉',
                 style: GoogleFonts.notoSansBengali(
@@ -119,6 +119,7 @@ class _VerifiedScreenState extends State<VerifiedScreen>
                 ),
               ),
               const SizedBox(height: 6),
+
               Text(
                 'Verification Successful!',
                 style: GoogleFonts.nunito(
@@ -128,6 +129,7 @@ class _VerifiedScreenState extends State<VerifiedScreen>
                 ),
               ),
               const SizedBox(height: 16),
+
               Text(
                 'আপনার অ্যাকাউন্টটি সফলভাবে ভেরিফাই করা হয়েছে। এখন আপনি পার্কিং খোঁজা শুরু করতে পারেন।',
                 textAlign: TextAlign.center,
@@ -137,6 +139,7 @@ class _VerifiedScreenState extends State<VerifiedScreen>
                   height: 1.6,
                 ),
               ),
+
               Text(
                 'Your account is now successfully verified. You can start finding parking spots now.',
                 textAlign: TextAlign.center,
@@ -146,6 +149,7 @@ class _VerifiedScreenState extends State<VerifiedScreen>
                   height: 1.5,
                 ),
               ),
+
               const Spacer(),
               PrimaryButton(
                 text: 'শুরু করুন / Get Started →',
@@ -155,6 +159,7 @@ class _VerifiedScreenState extends State<VerifiedScreen>
                 ),
               ),
               const SizedBox(height: 16),
+
               GestureDetector(
                 onTap: () {},
                 child: RichText(
@@ -167,6 +172,7 @@ class _VerifiedScreenState extends State<VerifiedScreen>
                           color: AppTheme.greyText,
                         ),
                       ),
+
                       TextSpan(
                         text: 'Contact Support',
                         style: GoogleFonts.nunito(

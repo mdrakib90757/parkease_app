@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:parkease_app/presentation/widgets/custom_text_filed.dart';
+import 'package:parkease_app/presentation/widgets/primary_button.dart';
+import 'package:parkease_app/presentation/widgets/social_login_button.dart';
 import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/constants/app_constants.dart';
@@ -69,6 +72,7 @@ class _SignupScreenState extends State<SignupScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 20),
+
                 // Logo
                 Center(
                   child: Column(
@@ -97,6 +101,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   ),
                 ),
                 const SizedBox(height: 32),
+
                 Text(
                   'অ্যাকাউন্ট তৈরি করুন',
                   style: GoogleFonts.notoSansBengali(
@@ -105,6 +110,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     color: AppTheme.darkNavy,
                   ),
                 ),
+
                 Text(
                   'Sign Up',
                   style: GoogleFonts.nunito(
@@ -114,6 +120,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   ),
                 ),
                 const SizedBox(height: 4),
+
                 Text(
                   'Join the ParkEase community today',
                   style: GoogleFonts.nunito(
@@ -246,7 +253,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 const SizedBox(height: 24),
 
                 PrimaryButton(
-                  text: 'সাইন আপ করুন\nSign Up',
+                  text: 'সাইন আপ করুন / Sign Up',
                   isLoading: auth.status == AuthStatus.loading,
                   onTap: _signUp,
                 ),
@@ -270,6 +277,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   ],
                 ),
                 const SizedBox(height: 16),
+
                 Row(
                   children: [
                     SocialButton(
@@ -295,6 +303,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       ),
                     ),
                     const SizedBox(width: 12),
+
                     SocialButton(
                       label: 'Facebook',
                       icon: Container(
@@ -319,6 +328,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   ],
                 ),
                 const SizedBox(height: 32),
+
                 Center(
                   child: GestureDetector(
                     onTap: () => Navigator.pushReplacementNamed(
@@ -348,6 +358,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                   ),
                 ),
+
                 Center(
                   child: Text(
                     'Already have an account? Login',

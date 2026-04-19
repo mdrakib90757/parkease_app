@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:parkease_app/presentation/widgets/booking_status_chip.dart';
 import 'package:provider/provider.dart';
 import 'package:fl_chart/fl_chart.dart';
-import '../../../core/theme/app_theme.dart';
-import '../../../core/constants/app_constants.dart';
-import '../../../data/models/models.dart';
-import '../../providers/auth_provider.dart';
-import '../../providers/host_provider.dart';
-import '../../widgets/common_widgets.dart';
+import '../../../../core/theme/app_theme.dart';
+import '../../../../core/constants/app_constants.dart';
+import '../../../../data/models/models.dart';
+import '../../../providers/auth_provider.dart';
+import '../../../providers/host_provider.dart';
+import '../../../widgets/common_widgets.dart';
 
 class HostHomeScreen extends StatefulWidget {
   const HostHomeScreen({super.key});
@@ -308,6 +309,7 @@ class _HostHomeScreenState extends State<HostHomeScreen> {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: null,
         onPressed: () =>
             Navigator.pushNamed(context, AppConstants.routeAddListing),
         backgroundColor: AppTheme.primary,
@@ -320,7 +322,7 @@ class _HostHomeScreenState extends State<HostHomeScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: _HostBottomNav(currentIndex: _currentIndex),
+
     );
   }
 }
@@ -457,71 +459,4 @@ class _BookingItem extends StatelessWidget {
       ),
     );
   }
-}
-
-class _HostBottomNav extends StatelessWidget {
-  final int currentIndex;
-
-  const _HostBottomNav({required this.currentIndex});
-
-  @override
-  Widget build(BuildContext context) {
-    final items = [
-      _NavItem(icon: Icons.home_filled, labelBn: 'হোম (Home)'),
-      _NavItem(
-        icon: Icons.calendar_today_outlined,
-        labelBn: 'বুকিং (Bookings)',
-      ),
-      _NavItem(icon: Icons.location_on_outlined, labelBn: 'স্পট (Spots)'),
-      _NavItem(icon: Icons.person_outline, labelBn: 'প্রোফাইল (Profile)'),
-    ];
-
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 12,
-            offset: const Offset(0, -2),
-          ),
-        ],
-      ),
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: List.generate(items.length, (i) {
-          final active = i == currentIndex;
-          return GestureDetector(
-            onTap: () {},
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  items[i].icon,
-                  color: active ? AppTheme.primary : AppTheme.greyText,
-                  size: 24,
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  items[i].labelBn,
-                  style: GoogleFonts.notoSansBengali(
-                    fontSize: 9,
-                    fontWeight: active ? FontWeight.w700 : FontWeight.w500,
-                    color: active ? AppTheme.primary : AppTheme.greyText,
-                  ),
-                ),
-              ],
-            ),
-          );
-        }),
-      ),
-    );
-  }
-}
-
-class _NavItem {
-  final IconData icon;
-  final String labelBn;
-  const _NavItem({required this.icon, required this.labelBn});
 }

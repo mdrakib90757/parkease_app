@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:parkease_app/presentation/widgets/custom_text_filed.dart';
+import 'package:parkease_app/presentation/widgets/primary_button.dart';
+import 'package:parkease_app/presentation/widgets/social_login_button.dart';
 import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/constants/app_constants.dart';
@@ -202,6 +205,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   validator: (v) => v!.isEmpty ? 'পাসওয়ার্ড দিন' : null,
                 ),
                 const SizedBox(height: 12),
+
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(
@@ -269,6 +273,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                     const SizedBox(width: 12),
+
                     SocialButton(
                       label: 'Facebook',
                       icon: Container(

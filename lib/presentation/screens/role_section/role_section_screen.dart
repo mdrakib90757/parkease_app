@@ -1,11 +1,10 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:parkease_app/core/constants/app_constants.dart';
 import 'package:parkease_app/core/theme/app_theme.dart';
 import 'package:parkease_app/data/models/models.dart';
 import 'package:parkease_app/presentation/providers/auth_provider.dart';
+import 'package:parkease_app/presentation/widgets/role_card.dart';
 import 'package:provider/provider.dart';
 
 class RoleSelectScreen extends StatelessWidget {
@@ -87,7 +86,7 @@ class RoleSelectScreen extends StatelessWidget {
                 const SizedBox(height: 48),
 
                 // Finding parking
-                _RoleCard(
+                RoleCard(
                   emoji: '🚗',
                   emojiBg: AppTheme.primaryLight,
                   titleBn: 'পার্কিং খুঁজছি',
@@ -107,7 +106,7 @@ class RoleSelectScreen extends StatelessWidget {
                 const SizedBox(height: 24),
 
                 // Renting out
-                _RoleCard(
+                RoleCard(
                   emoji: '🏠',
                   emojiBg: const Color(0xFFE8F5E9),
                   titleBn: 'স্পট ভাড়া দেব',
@@ -191,115 +190,6 @@ class RoleSelectScreen extends StatelessWidget {
           ),
         ),
       ),
-      // bottomNavigationBar: Container(
-      //   color: Colors.white,
-      //   padding: const EdgeInsets.symmetric(vertical: 12),
-      //   child: Row(
-      //     mainAxisAlignment: MainAxisAlignment.spaceAround,
-      //     children: [
-      //       _BottomNavItem(
-      //         icon: Icons.home_filled,
-      //         label: 'HOME',
-      //         active: true,
-      //       ),
-      //       _BottomNavItem(
-      //         icon: Icons.calendar_today_outlined,
-      //         label: 'BOOKINGS',
-      //       ),
-      //       _BottomNavItem(icon: Icons.notifications_outlined, label: 'ALERTS'),
-      //       _BottomNavItem(icon: Icons.person_outline, label: 'PROFILE'),
-      //     ],
-      //   ),
-      // ),
     );
   }
 }
-
-class _RoleCard extends StatelessWidget {
-  final String emoji;
-  final Color emojiBg;
-  final String titleBn;
-  final String titleEn;
-  final VoidCallback onTap;
-
-  const _RoleCard({
-    required this.emoji,
-    required this.emojiBg,
-    required this.titleBn,
-    required this.titleEn,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 64,
-              height: 64,
-              decoration: BoxDecoration(
-                color: emojiBg,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Center(
-                child: Text(emoji, style: const TextStyle(fontSize: 32)),
-              ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    titleBn,
-                    style: GoogleFonts.notoSansBengali(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      color: AppTheme.darkNavy,
-                    ),
-                  ),
-                  Text(
-                    titleEn,
-                    style: GoogleFonts.nunito(
-                      fontSize: 14,
-                      color: AppTheme.greyText,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: AppTheme.lightGrey,
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.arrow_forward_rounded,
-                color: AppTheme.primary,
-                size: 20,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-

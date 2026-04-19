@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:parkease_app/presentation/widgets/primary_button.dart';
 import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/constants/app_constants.dart';
@@ -103,6 +104,7 @@ class _OtpScreenState extends State<OtpScreen> {
                 ),
               ),
               const SizedBox(height: 40),
+
               // Shield Icon
               Container(
                 width: 100,
@@ -128,6 +130,7 @@ class _OtpScreenState extends State<OtpScreen> {
                 ),
               ),
               const SizedBox(height: 32),
+
               Text(
                 'OTP ভেরিফিকেশন',
                 style: GoogleFonts.notoSansBengali(
@@ -137,6 +140,7 @@ class _OtpScreenState extends State<OtpScreen> {
                 ),
               ),
               const SizedBox(height: 4),
+
               Text(
                 'OTP Verification',
                 style: GoogleFonts.nunito(
@@ -146,6 +150,7 @@ class _OtpScreenState extends State<OtpScreen> {
                 ),
               ),
               const SizedBox(height: 16),
+
               Text(
                 'আপনার মোবাইলে পাঠানো ৪-সংখ্যার কোডটি লিখুন',
                 textAlign: TextAlign.center,
@@ -154,6 +159,7 @@ class _OtpScreenState extends State<OtpScreen> {
                   color: AppTheme.greyText,
                 ),
               ),
+
               Text(
                 '(Enter the 4-digit code sent to your mobile)',
                 textAlign: TextAlign.center,
@@ -163,6 +169,7 @@ class _OtpScreenState extends State<OtpScreen> {
                 ),
               ),
               const SizedBox(height: 40),
+
               // OTP Boxes
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -215,12 +222,14 @@ class _OtpScreenState extends State<OtpScreen> {
                 }),
               ),
               const SizedBox(height: 40),
+
               PrimaryButton(
                 text: 'ভেরিফাই করুন  (Verify Now)',
                 isLoading: auth.status == AuthStatus.loading,
                 onTap: _verify,
               ),
               const SizedBox(height: 24),
+
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -242,6 +251,7 @@ class _OtpScreenState extends State<OtpScreen> {
                 ],
               ),
               const SizedBox(height: 12),
+
               GestureDetector(
                 onTap: _secondsLeft == 0 ? _startTimer : null,
                 child: Text(
@@ -256,6 +266,7 @@ class _OtpScreenState extends State<OtpScreen> {
                 ),
               ),
               const Spacer(),
+
               // Security note
               Container(
                 padding: const EdgeInsets.all(16),
@@ -283,6 +294,7 @@ class _OtpScreenState extends State<OtpScreen> {
                       ),
                     ),
                     const SizedBox(width: 12),
+
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

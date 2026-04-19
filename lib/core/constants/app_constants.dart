@@ -28,5 +28,14 @@ class AppConstants {
   static const String routeBookingConfirm = '/booking-confirm';
   static const String routeHostHome = '/host-home';
   static const String routeAddListing = '/add-listing';
+  //static const String routeProfile = '/profile';
+
+  static const String routeMyBookings = '/my-bookings';
+  static const String routeMessages = '/messages';
   static const String routeProfile = '/profile';
+
+  //static const String routeHostHome        = '/host-home';    // → HostShell index 0
+  static const String routeHostBookings = '/host-bookings'; // → HostShell index 1
+  static const String routeHostSpots = '/host-spots'; // → HostShell index 2
+  static const String routeHostProfile = '/host-profile'; // → HostShell index 3
 }

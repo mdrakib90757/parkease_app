@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:parkease_app/presentation/widgets/primary_button.dart';
 import 'package:provider/provider.dart';
-import '../../../core/theme/app_theme.dart';
-import '../../../core/constants/app_constants.dart';
-import '../../providers/host_provider.dart';
-import '../../widgets/common_widgets.dart';
+import '../../../../core/theme/app_theme.dart';
+import '../../../providers/host_provider.dart';
 
 class AddListingScreen extends StatefulWidget {
   const AddListingScreen({super.key});
@@ -150,6 +149,8 @@ class _AddListingScreenState extends State<AddListingScreen> {
                 ),
               ],
             ),
+
+
             if (host.listingStep > 1)
               Align(
                 alignment: Alignment.center,

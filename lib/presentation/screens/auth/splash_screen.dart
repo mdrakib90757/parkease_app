@@ -40,11 +40,11 @@ class _SplashScreenState extends State<SplashScreen>
 
     _controller.forward();
 
-    Future.delayed(const Duration(seconds: 3), () {
-      if (mounted) {
-        Navigator.pushReplacementNamed(context, AppConstants.routeLogin);
-      }
-    });
+    // Future.delayed(const Duration(seconds: 3), () {
+    //   if (mounted) {
+    //     Navigator.pushReplacementNamed(context, AppConstants.routeLogin);
+    //   }
+    // });
   }
 
   @override
@@ -124,6 +124,7 @@ class _SplashScreenState extends State<SplashScreen>
                 ),
               ),
               const SizedBox(height: 32),
+
               FadeTransition(
                 opacity: _fadeAnim,
                 child: SlideTransition(
@@ -139,6 +140,7 @@ class _SplashScreenState extends State<SplashScreen>
                         ),
                       ),
                       const SizedBox(height: 8),
+
                       Text(
                         AppConstants.appTaglineBn,
                         style: GoogleFonts.notoSansBengali(
@@ -148,6 +150,7 @@ class _SplashScreenState extends State<SplashScreen>
                         ),
                       ),
                       const SizedBox(height: 4),
+
                       Text(
                         AppConstants.appTaglineEn.toUpperCase(),
                         style: GoogleFonts.nunito(
@@ -174,7 +177,7 @@ class _SplashScreenState extends State<SplashScreen>
                         child: ElevatedButton(
                           onPressed: () => Navigator.pushReplacementNamed(
                             context,
-                            AppConstants.routeSignup,
+                            AppConstants.routeLogin,
                           ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppTheme.primary,
@@ -203,38 +206,40 @@ class _SplashScreenState extends State<SplashScreen>
                         ),
                       ),
                     ),
-                    const SizedBox(height: 16),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 32),
-                      child: SizedBox(
-                        width: double.infinity,
-                        height: 56,
-                        child: OutlinedButton(
-                          onPressed: () => Navigator.pushReplacementNamed(
-                            context,
-                            AppConstants.routeLogin,
-                          ),
-                          style: OutlinedButton.styleFrom(
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(32),
-                            ),
-                            side: const BorderSide(
-                              color: Color(0xFFE0E0E0),
-                              width: 1.5,
-                            ),
-                          ),
-                          child: Text(
-                            'Log In',
-                            style: GoogleFonts.nunito(
-                              fontSize: 17,
-                              fontWeight: FontWeight.w700,
-                              color: AppTheme.darkNavy,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
+
+                    // const SizedBox(height: 16),
+                    // Padding(
+                    //   padding: const EdgeInsets.symmetric(horizontal: 32),
+                    //   child: SizedBox(
+                    //     width: double.infinity,
+                    //     height: 56,
+                    //     child: OutlinedButton(
+                    //       onPressed: () => Navigator.pushReplacementNamed(
+                    //         context,
+                    //         AppConstants.routeLogin,
+                    //       ),
+                    //       style: OutlinedButton.styleFrom(
+                    //         shape: RoundedRectangleBorder(
+                    //           borderRadius: BorderRadius.circular(32),
+                    //         ),
+                    //         side: const BorderSide(
+                    //           color: Color(0xFFE0E0E0),
+                    //           width: 1.5,
+                    //         ),
+                    //       ),
+                    //       child: Text(
+                    //         'Log In',
+                    //         style: GoogleFonts.nunito(
+                    //           fontSize: 17,
+                    //           fontWeight: FontWeight.w700,
+                    //           color: AppTheme.darkNavy,
+                    //         ),
+                    //       ),
+                    //     ),
+                    //   ),
+                    // ),
                     const SizedBox(height: 40),
+
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -244,6 +249,7 @@ class _SplashScreenState extends State<SplashScreen>
                           color: AppTheme.greyText,
                         ),
                         const SizedBox(width: 4),
+
                         Text(
                           'Secure Payments',
                           style: GoogleFonts.nunito(
@@ -252,12 +258,14 @@ class _SplashScreenState extends State<SplashScreen>
                           ),
                         ),
                         const SizedBox(width: 24),
+
                         const Icon(
                           Icons.location_on_outlined,
                           size: 14,
                           color: AppTheme.greyText,
                         ),
                         const SizedBox(width: 4),
+
                         Text(
                           'Real-time Tracking',
                           style: GoogleFonts.nunito(
